@@ -13,7 +13,7 @@
     ./modules/hunk.nix
     ./modules/qiita.nix
     ./modules/vercel.nix
-    ./modules/nvm.nix
+     # ./modules/nvm.nix    .nrmrcを使いたい時はコメントアウトを外す。ただしversionに注意。
     ./modules/vscode.nix
     ./modules/zenn.nix
     ./modules/zsh.nix
