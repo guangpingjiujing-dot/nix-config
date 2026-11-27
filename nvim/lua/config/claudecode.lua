@@ -157,13 +157,11 @@ end
 
 -- README 推奨のキーバインド
 -- <leader> = Space（init.lua で設定済み）
-vim.keymap.set("n", "<leader>ac", "<cmd>ClaudeCode<cr>",            { desc = "Toggle Claude" })
-vim.keymap.set("n", "<leader>af", "<cmd>ClaudeCodeFocus<cr>",       { desc = "Focus Claude" })
-vim.keymap.set("n", "<leader>ar", "<cmd>ClaudeCode --resume<cr>",   { desc = "Resume Claude" })
-vim.keymap.set("n", "<leader>aC", "<cmd>ClaudeCode --continue<cr>", { desc = "Continue Claude" })
-vim.keymap.set("n", "<leader>am", "<cmd>ClaudeCodeSelectModel<cr>", { desc = "Select Claude model" })
-vim.keymap.set("n", "<leader>ab", add_current_to_claude, { desc = "Add current buffer" })
-vim.keymap.set("n", "<leader>as", add_current_to_claude, { desc = "Send to Claude (add buffer)" })
+vim.keymap.set("n", "<leader>ac", "<cmd>ClaudeCode<cr>",            { desc = "[AI-Claude]Toggle Claude" })
+vim.keymap.set("n", "<leader>af", "<cmd>ClaudeCodeFocus<cr>",       { desc = "[AI-Focus]Focus Claude" })
+vim.keymap.set("n", "<leader>aC", "<cmd>ClaudeCode --continue<cr>", { desc = "[AI-Continue]Continue Claude" })
+vim.keymap.set("n", "<leader>ab", add_current_to_claude, { desc = "[AI-Buffer]Add current buffer" })
+vim.keymap.set("n", "<leader>as", add_current_to_claude, { desc = "[AI-Send]Send to Claude (add buffer)" })
 vim.keymap.set("v", "<leader>as", function()
   if not is_claude_visible() then
     vim.notify("Claude is not open", vim.log.levels.WARN)
@@ -190,9 +188,9 @@ vim.keymap.set("v", "<leader>as", function()
     vim.cmd("ClaudeCodeSend")
   end
   vim.schedule(function() vim.cmd("ClaudeCodeFocus") end)
-end, { desc = "Send to Claude" })
-vim.keymap.set("n", "<leader>aa", "<cmd>ClaudeCodeDiffAccept<cr>",  { desc = "Accept diff" })
-vim.keymap.set("n", "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>",    { desc = "Deny diff" })
+end, { desc = "[AI-Send]Send to Claude" })
+vim.keymap.set("n", "<leader>aa", "<cmd>ClaudeCodeDiffAccept<cr>",  { desc = "[AI-Accept]Accept diff" })
+vim.keymap.set("n", "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>",    { desc = "[AI-Deny]Deny diff" })
 
 -- Claude Code ターミナルで <C-c> / <C-[> → ノーマルモードへ
 -- <Esc> は意図的にマップしない（Claude 動作中の中断キーとして機能させるため）
@@ -200,14 +198,14 @@ vim.api.nvim_create_autocmd("TermOpen", {
   callback = function(ev)
     local name = vim.api.nvim_buf_get_name(ev.buf)
     if name:lower():match("claude") then
-      vim.keymap.set("t", "<C-c>", "<C-\\><C-n>", { buffer = ev.buf })
-      vim.keymap.set("t", "<C-[>", "<C-\\><C-n>", { buffer = ev.buf })
+      vim.keymap.set("t", "<C-c>", "<C-\\><C-n>", { buffer = ev.buf, desc = "Exit terminal mode (Claude)" })
+      vim.keymap.set("t", "<C-[>", "<C-\\><C-n>", { buffer = ev.buf, desc = "Exit terminal mode (Claude)" })
       -- <C-k> はグローバルではウィンドウ移動にマップされているが、
       -- zsh の kill-to-end-of-line として機能させるため直接送信する
       vim.keymap.set("t", "<C-k>", function()
         local chan = vim.b[ev.buf].terminal_job_id
         if chan then vim.fn.chansend(chan, "\11") end
-      end, { buffer = ev.buf })
+      end, { buffer = ev.buf, desc = "Kill to end of line (Claude)" })
     end
   end,
 })
@@ -222,6 +220,6 @@ vim.api.nvim_create_autocmd("FileType", {
       if visible then
         vim.schedule(function() vim.cmd("ClaudeCodeFocus") end)
       end
-    end, { desc = "Add file", buffer = ev.buf })
+    end, { desc = "[AI-Send]Add file", buffer = ev.buf })
   end,
 })

@@ -6,10 +6,10 @@ local function smart_move(dir)
   end
 end
 
-vim.keymap.set("n", "<C-h>", function() smart_move("h") end)
-vim.keymap.set("n", "<C-j>", function() smart_move("j") end)
-vim.keymap.set("n", "<C-k>", function() smart_move("k") end)
-vim.keymap.set("n", "<C-l>", function() smart_move("l") end)
+vim.keymap.set("n", "<C-h>", function() smart_move("h") end, { desc = "Move to left window" })
+vim.keymap.set("n", "<C-j>", function() smart_move("j") end, { desc = "Move to lower window" })
+vim.keymap.set("n", "<C-k>", function() smart_move("k") end, { desc = "Move to upper window" })
+vim.keymap.set("n", "<C-l>", function() smart_move("l") end, { desc = "Move to right window" })
 
 local esc_t = vim.api.nvim_replace_termcodes("<C-\\><C-n>", true, false, true)
 local function term_smart_move(dir)
@@ -17,10 +17,10 @@ local function term_smart_move(dir)
   vim.schedule(function() smart_move(dir) end)
 end
 
-vim.keymap.set("t", "<C-h>", function() term_smart_move("h") end)
-vim.keymap.set("t", "<C-j>", function() term_smart_move("j") end)
-vim.keymap.set("t", "<C-k>", function() term_smart_move("k") end)
-vim.keymap.set("t", "<C-l>", function() term_smart_move("l") end)
+vim.keymap.set("t", "<C-h>", function() term_smart_move("h") end, { desc = "Move to left window" })
+vim.keymap.set("t", "<C-j>", function() term_smart_move("j") end, { desc = "Move to lower window" })
+vim.keymap.set("t", "<C-k>", function() term_smart_move("k") end, { desc = "Move to upper window" })
+vim.keymap.set("t", "<C-l>", function() term_smart_move("l") end, { desc = "Move to right window" })
 vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 vim.keymap.set("t", "<C-[>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
@@ -33,16 +33,16 @@ vim.keymap.set("n", "<leader>br", function()
     vim.b[buf].tabline_label = input
     vim.cmd("redrawtabline")
   end)
-end, { desc = "Rename buffer label" })
+end, { desc = "[Buffer-Rename]Rename buffer label" })
 
 -- バッファ間の移動（LazyVim 標準の <S-h> / <S-l>）
 vim.keymap.set("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Prev buffer" })
 vim.keymap.set("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
 
 -- バッファのパスをクリップボードにコピー
-vim.keymap.set("n", "<leader>yn", function() vim.fn.setreg("+", vim.fn.expand("%:t")) end, { desc = "Yank filename" })
-vim.keymap.set("n", "<leader>yp", function() vim.fn.setreg("+", vim.fn.expand("%:.")) end, { desc = "Yank relative path" })
-vim.keymap.set("n", "<leader>yP", function() vim.fn.setreg("+", vim.fn.expand("%:p")) end, { desc = "Yank absolute path" })
+vim.keymap.set("n", "<leader>yn", function() vim.fn.setreg("+", vim.fn.expand("%:t")) end, { desc = "[Yank-Name]Yank filename" })
+vim.keymap.set("n", "<leader>yp", function() vim.fn.setreg("+", vim.fn.expand("%:.")) end, { desc = "[Yank-Path]Yank relative path" })
+vim.keymap.set("n", "<leader>yP", function() vim.fn.setreg("+", vim.fn.expand("%:p")) end, { desc = "[Yank-Path]Yank absolute path" })
 
 local statuscolumn_format = "%=%#LineNr#%{printf('%3d', v:lnum)} %#RelLineNr#%{printf('%2d', v:relnum)}%s"
 
@@ -59,15 +59,15 @@ vim.opt.signcolumn = "yes:1"
 vim.opt.wrap = false
 vim.keymap.set("n", "<leader>uw", function()
   vim.opt.wrap = not vim.opt.wrap:get()
-end, { desc = "Toggle wrap" })
+end, { desc = "[UI-Wrap]Toggle wrap" })
 
 -- ヤンクをシステムクリップボードと共有する
 -- これにより y でコピーしたものを Cmd+V で他のアプリに貼り付けられる
 vim.opt.clipboard = "unnamedplus"
 
 -- Ctrl+C / Ctrl+[ で Insert モードを抜けたとき InsertLeave が発火しないため明示的に Esc にマップする
-vim.keymap.set("i", "<C-c>", "<Esc>")
-vim.keymap.set("i", "<C-[>", "<Esc>")
+vim.keymap.set("i", "<C-c>", "<Esc>", { desc = "Exit insert mode" })
+vim.keymap.set("i", "<C-[>", "<Esc>", { desc = "Exit insert mode" })
 
 -- ノーマルモードで Esc を押したら検索ハイライトを解除する（LazyVim 標準）
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlights" })

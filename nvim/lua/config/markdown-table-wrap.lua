@@ -19,6 +19,6 @@ table_wrap.setup({
 -- <leader>mr : Reader モード（全画面リーダー・セル内自動折り返し）の切り替え
 -- <leader>mi : Inline モード（バッファ内でのセル内折り返し）の切り替え
 -- <leader>mf : カーソル下のテーブルをフロート（ポップアップ）で折り返し表示
-vim.keymap.set("n", "<leader>mr", "<cmd>MarkdownTableToggleReader<CR>", { desc = "Toggle Table Reader" })
-vim.keymap.set("n", "<leader>mi", "<cmd>MarkdownTableToggleInline<CR>", { desc = "Toggle Table Inline" })
-vim.keymap.set("n", "<leader>mf", "<cmd>MarkdownTableFloatPreview<CR>", { desc = "Float Table Preview" })
+vim.keymap.set("n", "<leader>mr", "<cmd>MarkdownTableToggleReader<CR>", { desc = "[Markdown-Reader]Toggle Table Reader" })
+vim.keymap.set("n", "<leader>mi", "<cmd>MarkdownTableToggleInline<CR>", { desc = "[Markdown-Inline]Toggle Table Inline" })
+vim.keymap.set("n", "<leader>mf", "<cmd>MarkdownTableFloatPreview<CR>", { desc = "[Markdown-Float]Float Table Preview" })

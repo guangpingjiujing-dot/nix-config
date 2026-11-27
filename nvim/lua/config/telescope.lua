@@ -71,14 +71,14 @@ local delta_previewer = previewers.new_termopen_previewer({
 })
 
 -- ファイル名検索（git管理外も含む）
-vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Find files" })
--- Git管理下のファイルのみ検索
-vim.keymap.set("n", "<leader>fg", builtin.git_files, { desc = "Find git files" })
+vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "[Find-Files]Find files" })
 -- ファイル内容をgrep
-vim.keymap.set("n", "<leader>fs", builtin.live_grep, { desc = "Live grep" })
+vim.keymap.set("n", "<leader>fs", builtin.live_grep, { desc = "[Find-Search]Live grep" })
 -- 開いているバッファ一覧
-vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Find buffers" })
+vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "[Find-Buffers]Find buffers" })
 -- git statusに差分があるファイルのみ検索（deltaでシンタックスハイライト）
 vim.keymap.set("n", "<leader>fd", function()
   builtin.git_status({ previewer = delta_previewer })
-end, { desc = "Find dirty (git changed) files" })
+end, { desc = "[Find-Diff]Find dirty (git changed) files" })
+-- キーマップ一覧を検索
+vim.keymap.set("n", "<leader>fk", builtin.keymaps, { desc = "[Find-Keymaps]Find keymaps" })

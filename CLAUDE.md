@@ -19,6 +19,15 @@ Prioritize default or widely-adopted keybindings so that the user can work effec
 - Prefer Neovim/Vim defaults where possible
 - When deviating from defaults, only adopt conventions that are common in the community (e.g., `<leader>` mappings that are standard in popular configs like LazyVim)
 
+### Keymap Description Convention
+
+Always provide `desc` for `vim.keymap.set` mappings so they are discoverable via `:Telescope keymaps`, `:nmap`, or `which-key`.
+
+- If a keymap is based on initials/mnemonics, prepend `[Word1-Word2]` (or `[Word]`) to indicate what each alphabet letter stands for. Omit `<leader>` and modifiers from the bracketed prefix:
+  - `<leader>cv` → `desc = "[Code-Venv]Select Python venv"`
+  - `<leader>e` → `desc = "[Explorer]Toggle file tree"`
+- Keymaps that are not mnemonic initials (e.g., `<C-h>`, `<Esc>`, `j`, `k`, `<S-h>`) do not need a `[...]` prefix.
+
 ## Package Management
 
 **All software and packages must be installed via Nix. Homebrew and other package managers are forbidden.**
