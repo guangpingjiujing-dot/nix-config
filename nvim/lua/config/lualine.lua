@@ -1,3 +1,48 @@
+-- markdown-table-wrap.nvim の Reader バッファであれば元のソースバッファ番号を返す
+local function resolve_source_buf(buf)
+  local ok_reader, is_reader = pcall(function() return vim.b[buf].markdown_table_wrap_reader end)
+  if ok_reader and is_reader then
+    local ok_src, src = pcall(function() return vim.b[buf].markdown_table_wrap_source end)
+    if ok_src and src and vim.api.nvim_buf_is_valid(src) then
+      return src
+    end
+  end
+  return buf
+end
+
+-- Reader バッファ表示中も、元の Markdown ファイルのパス・状態を表示する
+local function format_lualine_filename(str)
+  local buf = vim.api.nvim_get_current_buf()
+  local src = resolve_source_buf(buf)
+  if src == buf then
+    local name = vim.api.nvim_buf_get_name(buf)
+    local encoded = name:match("^markdown%-table%-wrap://reader/v1/%d+/(.+)$")
+    if encoded and encoded ~= "-" then
+      local decoded = encoded:gsub("%%(%x%x)", function(hex)
+        return string.char(tonumber(hex, 16))
+      end)
+      return vim.fn.fnamemodify(decoded, ":~:."):gsub("%%", "%%%%")
+    end
+    return str
+  end
+
+  local name = vim.api.nvim_buf_get_name(src)
+  local display = name ~= "" and vim.fn.fnamemodify(name, ":~:.") or "[No Name]"
+  display = display:gsub("%%", "%%%%")
+
+  local symbols = {}
+  if vim.bo[src].modified then
+    table.insert(symbols, "[+]")
+  end
+  if vim.bo[src].modifiable == false or vim.bo[src].readonly == true then
+    table.insert(symbols, "[-]")
+  end
+  if #symbols > 0 then
+    return display .. " " .. table.concat(symbols, "")
+  end
+  return display
+end
+
 require("lualine").setup({
   options = {
     theme = 'auto',
@@ -7,6 +52,7 @@ require("lualine").setup({
       {
         "filename",
         path = 1,
+        fmt = format_lualine_filename,
         color = { fg = "#c0caf5", gui = "bold" },
       },
     },
@@ -19,6 +65,7 @@ require("lualine").setup({
       {
         "filename",
         path = 1,
+        fmt = format_lualine_filename,
         color = { fg = "#7aa2f7", gui = "bold" },
       },
     },
@@ -26,13 +73,18 @@ require("lualine").setup({
   -- tabline は自前実装のため lualine では設定しない
 })
 
--- カスタムタブライン（neo-tree と claudecode ターミナルを除外）
+-- カスタムタブライン（neo-tree・claudecode ターミナル・markdown-table-wrap 補助バッファを除外）
 local function is_excluded(buf)
   local ok_ft, ft = pcall(function() return vim.bo[buf].filetype end)
   if ok_ft and ft == "neo-tree" then return true end
+  local ok_reader, is_reader = pcall(function() return vim.b[buf].markdown_table_wrap_reader end)
+  if ok_reader and is_reader then return true end
+  local ok_aux, is_aux = pcall(function() return vim.b[buf].markdown_table_wrap_auxiliary end)
+  if ok_aux and is_aux then return true end
+  local name = vim.api.nvim_buf_get_name(buf)
+  if name:match("^markdown%-table%-wrap://") then return true end
   local ok_bt, bt = pcall(function() return vim.bo[buf].buftype end)
   if ok_bt and bt == "terminal" then
-    local name = vim.api.nvim_buf_get_name(buf)
     if name:match("claude") then return true end
   end
   return false
@@ -43,7 +95,7 @@ end
 local _tabline_hl = "lualine_a_normal"
 
 local function my_tabline()
-  local current = vim.api.nvim_get_current_buf()
+  local current = resolve_source_buf(vim.api.nvim_get_current_buf())
   local bufs = {}
 
   for _, buf in ipairs(vim.api.nvim_list_bufs()) do
@@ -79,6 +131,7 @@ local function my_tabline()
     short = short:gsub("%s*%([0-9a-f]+%)", "")
     short = short:gsub("%s*🔒%s*%(proposed%)", "")
     short = short:gsub("%s*%(proposed%)", "")
+    short = short:gsub("%%", "%%%%")
     local modified = vim.bo[buf].modified and " ●" or ""
     local display = " " .. buf .. " " .. short .. modified .. " "
     if i > 1 then
