@@ -49,6 +49,8 @@
 
       render-markdown-nvim  # Markdownをバッファ内でレンダリング
 
+      clever-f-vim      # fやtの操作を拡張。日本語検索にも対応。
+
       (pkgs.vimUtils.buildVimPlugin {
         name = "accelerated-jk-nvim";
         src = pkgs.fetchFromGitHub {
