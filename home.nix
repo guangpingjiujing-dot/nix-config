@@ -12,7 +12,6 @@
     ./modules/neovim.nix
     ./modules/hunk.nix
     ./modules/qiita.nix
-    ./modules/vercel.nix
      # ./modules/nvm.nix    .nrmrcを使いたい時はコメントアウトを外す。ただしversionに注意。
     ./modules/vscode.nix
     ./modules/zenn.nix
@@ -71,6 +70,7 @@
     nerd-fonts.jetbrains-mono  # JetBrainsMono Nerd Font（Ghostty・Neovim のアイコン表示に必要）
     mlflow-server      # MLOps管理ツール
     postgresql         # RDB
+    typescript         # Superset of JavaScript that compiles to clean JavaScript output
 
     # Python インタープリタ（複数バージョンをグローバルで利用可能にする）
     # python312 をデフォルトの python3 とし、他バージョンはバージョン付きバイナリのみ公開する。

@@ -31,6 +31,7 @@
       ll = "ls -lhG";   # 詳細表示
       la = "ls -lahG";  # 隠しファイルも含めた詳細表示
       vim = "nvim";
+      vercel = "npx vercel";
     };
 
     initContent = ''
