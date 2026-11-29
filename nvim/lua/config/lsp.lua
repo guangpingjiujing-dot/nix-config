@@ -20,6 +20,20 @@ vim.lsp.config("pyright", {
 })
 vim.lsp.enable("pyright")
 
+vim.lsp.config("typescript-language-server", {
+  capabilities = capabilities,
+  cmd = { "typescript-language-server", "--stdio" },
+  filetypes = {
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+  },
+
+  root_markers = { "tsconfig.json", "jsconfig.json", "package.json", ".git" },
+})
+vim.lsp.enable("typescript-language-server")
+
 -- 診断フロートにボーダーを付けてエディタ本文と区別しやすくする
 vim.diagnostic.config({
   float = { border = "rounded" },
