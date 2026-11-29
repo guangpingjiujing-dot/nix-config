@@ -37,6 +37,7 @@
       # hidden    : タイトルバーを非表示
       # transparent: 透明なタイトルバー
       macos-titlebar-style = "tabs";
+      window-show-tab-bar = "always";
 
       # ウィンドウ内側の余白（px）
       # 文字がウィンドウ端に張り付かないよう少し余白を入れる

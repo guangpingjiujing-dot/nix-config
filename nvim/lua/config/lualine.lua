@@ -1,14 +1,4 @@
--- markdown-table-wrap.nvim の Reader バッファであれば元のソースバッファ番号を返す
-local function resolve_source_buf(buf)
-  local ok_reader, is_reader = pcall(function() return vim.b[buf].markdown_table_wrap_reader end)
-  if ok_reader and is_reader then
-    local ok_src, src = pcall(function() return vim.b[buf].markdown_table_wrap_source end)
-    if ok_src and src and vim.api.nvim_buf_is_valid(src) then
-      return src
-    end
-  end
-  return buf
-end
+local resolve_source_buf = require("config.editor").resolve_source_buf
 
 -- Reader バッファ表示中も、元の Markdown ファイルのパス・状態を表示する
 local function format_lualine_filename(str)

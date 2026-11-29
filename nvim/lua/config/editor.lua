@@ -35,9 +35,68 @@ vim.keymap.set("n", "<leader>br", function()
   end)
 end, { desc = "[Buffer-Rename]Rename buffer label" })
 
--- バッファ間の移動（LazyVim 標準の <S-h> / <S-l>）
-vim.keymap.set("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Prev buffer" })
-vim.keymap.set("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
+local M = {}
+
+-- markdown-table-wrap.nvim の Reader バッファであれば元のソースバッファ番号を返す
+function M.resolve_source_buf(buf)
+  local ok_reader, is_reader = pcall(function() return vim.b[buf].markdown_table_wrap_reader end)
+  if ok_reader and is_reader then
+    local ok_src, src = pcall(function() return vim.b[buf].markdown_table_wrap_source end)
+    if ok_src and src and vim.api.nvim_buf_is_valid(src) then
+      return src
+    end
+  end
+  return buf
+end
+
+-- バッファ間の移動（Reader バッファ表示中は元のソースバッファ基準で移動し、[No Name] バッファはスキップする）
+local function find_target_buffer(src, direction)
+  local bufs = {}
+  for _, b in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.bo[b].buflisted and vim.api.nvim_buf_get_name(b) ~= "" then
+      table.insert(bufs, b)
+    end
+  end
+  if #bufs == 0 then
+    return nil
+  end
+  table.sort(bufs)
+
+  if direction > 0 then
+    for _, b in ipairs(bufs) do
+      if b > src then
+        return b
+      end
+    end
+    return bufs[1]
+  end
+
+  for i = #bufs, 1, -1 do
+    if bufs[i] < src then
+      return bufs[i]
+    end
+  end
+  return bufs[#bufs]
+end
+
+local function move_buffer(direction)
+  local buf = vim.api.nvim_get_current_buf()
+  local src = M.resolve_source_buf(buf)
+  local target = find_target_buffer(src, direction)
+  if not target or target == src then
+    return
+  end
+  if src ~= buf then
+    local ok_reader, reader = pcall(require, "markdown-table-wrap.reader")
+    if ok_reader then
+      pcall(reader.close, buf, { preserve_view = true })
+    end
+  end
+  vim.api.nvim_set_current_buf(target)
+end
+
+vim.keymap.set("n", "<S-Tab>", function() move_buffer(-1) end, { desc = "Prev buffer" })
+vim.keymap.set("n", "<Tab>", function() move_buffer(1) end, { desc = "Next buffer" })
 
 -- バッファのパスをクリップボードにコピー
 vim.keymap.set("n", "<leader>yn", function() vim.fn.setreg("+", vim.fn.expand("%:t")) end, { desc = "[Yank-Name]Yank filename" })
@@ -117,3 +176,5 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHo
     end
   end,
 })
+
+return M
