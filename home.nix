@@ -72,6 +72,7 @@
     postgresql         # RDB
     typescript         # Superset of JavaScript that compiles to clean JavaScript output
     typescript-language-server  #typescriptのLSP
+    bun                # npm互換の高速なパッケージマネージャー
 
     # Python インタープリタ（複数バージョンをグローバルで利用可能にする）
     # python312 をデフォルトの python3 とし、他バージョンはバージョン付きバイナリのみ公開する。
