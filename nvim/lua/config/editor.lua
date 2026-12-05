@@ -1,3 +1,6 @@
+-- insert modeでもcursorの見た目を変えない
+vim.opt.guicursor = "n-v-c-i:block"
+
 -- ターミナルモードでも <C-hjkl> でウィンドウ移動できるようにする（Claude Code 動作中でもペイン移動可能）
 local function smart_move(dir)
   vim.cmd("wincmd " .. dir)
