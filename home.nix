@@ -75,6 +75,7 @@
     bun                # npm互換の高速なパッケージマネージャー
     google-clasp       # GASのデプロイツール
     jdt-language-server #JavaのLSP
+    poppler            # pdf viewer
 
     # Python インタープリタ（複数バージョンをグローバルで利用可能にする）
     # python312 をデフォルトの python3 とし、他バージョンはバージョン付きバイナリのみ公開する。
