@@ -97,6 +97,7 @@
 
       aws.disabled = true;
       gcloud.disabled = true;
+      scala.disabled = true;
     };
   };
 }
