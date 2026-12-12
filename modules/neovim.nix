@@ -15,6 +15,7 @@
     # 「プラグインをどう設定するか」は nvim/ 配下の Lua ファイルで管理する
     plugins = with pkgs.vimPlugins; [
       nvim-lspconfig     # 各言語サーバー用のデフォルト LSP 設定集
+      SchemaStore-nvim   # jsonls 向けの JSON Schema カタログ（tsconfig.json 等の検証用）
 
       nvim-cmp           # 補完エンジン
       cmp-nvim-lsp       # LSP を補完ソースとして使う

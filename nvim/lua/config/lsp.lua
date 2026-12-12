@@ -28,10 +28,21 @@ vim.lsp.config("jdtls", {
   end,
 })
 
+-- jsonls: SchemaStore.nvim のスキーマを使って tsconfig.json / package.json 等の typo や型を検証する
+vim.lsp.config("jsonls", {
+  settings = {
+    json = {
+      schemas = require("schemastore").json.schemas(),
+      validate = { enable = true },
+    },
+  },
+})
+
 -- Neovim 0.11+ 組み込みの LSP 設定 API + nvim-lspconfig のデフォルト設定を使う
 vim.lsp.enable("pyright")
 vim.lsp.enable("ts_ls")
 vim.lsp.enable("jdtls")
+vim.lsp.enable("jsonls")
 
 -- 診断フロートにボーダーを付けてエディタ本文と区別しやすくする
 vim.diagnostic.config({

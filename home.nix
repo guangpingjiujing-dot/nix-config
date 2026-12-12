@@ -72,6 +72,7 @@
     postgresql         # RDB
     typescript         # Superset of JavaScript that compiles to clean JavaScript output
     typescript-language-server  #typescriptのLSP
+    vscode-langservers-extracted # JSON/HTML/CSS 等の LSP（tsconfig.json 等をチェックする jsonls を含む）
     bun                # npm互換の高速なパッケージマネージャー
     google-clasp       # GASのデプロイツール
     jdt-language-server #JavaのLSP
