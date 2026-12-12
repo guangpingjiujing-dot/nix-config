@@ -14,6 +14,8 @@
     # Nix が管理するのは「どのプラグインを入れるか」だけ
     # 「プラグインをどう設定するか」は nvim/ 配下の Lua ファイルで管理する
     plugins = with pkgs.vimPlugins; [
+      nvim-lspconfig     # 各言語サーバー用のデフォルト LSP 設定集
+
       nvim-cmp           # 補完エンジン
       cmp-nvim-lsp       # LSP を補完ソースとして使う
       cmp-buffer         # バッファ内の単語を補完ソースとして使う

@@ -2,7 +2,7 @@ require("venv-selector").setup({
   settings = {
     options = {
       on_venv_activate_callback = function()
-        vim.cmd("LspRestart")
+        vim.cmd("lsp restart")
       end,
     },
   },
