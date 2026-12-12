@@ -5,6 +5,29 @@ vim.lsp.config("*", {
   capabilities = capabilities,
 })
 
+-- jdtls: ビルド設定ファイルがなければ .git まで遡らず、ファイル直下のディレクトリをルートにする
+vim.lsp.config("jdtls", {
+  root_dir = function(bufnr, on_dir)
+    local fname = vim.api.nvim_buf_get_name(bufnr)
+    if fname == "" then
+      return
+    end
+
+    local root = vim.fs.root(fname, {
+      "pom.xml",
+      "build.gradle",
+      "build.gradle.kts",
+      "settings.gradle",
+      "settings.gradle.kts",
+      "mvnw",
+      "gradlew",
+      ".project",
+    })
+
+    on_dir(root or vim.fs.dirname(fname))
+  end,
+})
+
 -- Neovim 0.11+ 組み込みの LSP 設定 API + nvim-lspconfig のデフォルト設定を使う
 vim.lsp.enable("pyright")
 vim.lsp.enable("ts_ls")
