@@ -3,6 +3,7 @@
 vim.g.mapleader = " "
 
 require("config.editor")
+require("config.treesitter")
 require("config.close-buffers")
 require("config.colorscheme")
 require("config.neo-tree")
