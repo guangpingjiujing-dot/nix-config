@@ -96,6 +96,9 @@ vim.opt.statuscolumn = statuscolumn_format
 -- サインカラムを常に表示（gitsigns 等のサインが消えないようにする）
 vim.opt.signcolumn = "yes:1"
 
+-- フローティングウィンドウのデフォルトボーダー（診断・ホバー等）
+vim.opt.winborder = "rounded"
+
 -- タブを半角スペース4つに
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
