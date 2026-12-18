@@ -51,16 +51,11 @@ vim.diagnostic.config({
 
 -- 診断メッセージのキーマップ（LSP 接続前から有効なためグローバルに設定）
 vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, { desc = "[Code-Diagnostics]Open line diagnostics" })  -- カーソル行のエラー詳細（LazyVim 標準）
-vim.keymap.set("n", "]d",        vim.diagnostic.goto_next,  { desc = "Next diagnostic" })   -- 次のエラーへ
-vim.keymap.set("n", "[d",        vim.diagnostic.goto_prev,  { desc = "Previous diagnostic" })   -- 前のエラーへ
 
 -- LSP が接続したバッファにだけキーマップを設定する
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
     local bufnr = args.buf
     vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = bufnr, desc = "[Go-Definition]Go to definition" })  -- 定義ジャンプ
-    vim.keymap.set("n", "K",  vim.lsp.buf.hover,      { buffer = bufnr, desc = "Hover documentation" })             -- ホバードキュメント
-    vim.keymap.set("n", "gr", vim.lsp.buf.references, { buffer = bufnr, desc = "[Go-References]Go to references" }) -- 参照一覧
-
   end,
 })
