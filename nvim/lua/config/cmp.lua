@@ -8,13 +8,16 @@ cmp.setup({
     end,
   },
   mapping = cmp.mapping.preset.insert({
-    ["<C-n>"]     = cmp.mapping.select_next_item(),         -- 次の候補
-    ["<C-p>"]     = cmp.mapping.select_prev_item(),         -- 前の候補
-    ["<C-y>"]     = cmp.mapping.confirm({ select = true }), -- 確定
-    ["<C-Space>"] = cmp.mapping.complete(),                 -- 手動トリガー
-    ["<C-e>"]     = cmp.mapping(function(fallback)
+    ["<Tab>"] = cmp.mapping(function(fallback)
+      if cmp.visible() then
+        cmp.confirm({ select = true })
+      else
+        fallback()
+      end
+    end),                                               -- 表示中なら確定 / それ以外は通常の Tab
+    ["<C-e>"] = cmp.mapping(function(fallback)
       if cmp.visible() then cmp.abort() else fallback() end
-    end),                                                   -- 閉じる / 行末へ
+    end),                                               -- 閉じる / 行末へ
   }),
   sources = cmp.config.sources(
     {
