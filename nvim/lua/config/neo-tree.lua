@@ -35,23 +35,6 @@ require("neo-tree").setup({
         vim.opt_local.number = true
       end,
     },
-    {
-      event = "file_opened",
-      handler = function()
-        -- follow_current_file がカーソルを移動した後に中央揃えする
-        vim.schedule(function()
-          for _, win in ipairs(vim.api.nvim_list_wins()) do
-            local buf = vim.api.nvim_win_get_buf(win)
-            if vim.bo[buf].filetype == "neo-tree" then
-              vim.api.nvim_win_call(win, function()
-                vim.cmd("normal! zz")
-              end)
-              break
-            end
-          end
-        end)
-      end,
-    },
   },
   filesystem = {
     use_libuv_file_watcher = true,
@@ -65,21 +48,28 @@ require("neo-tree").setup({
   },
 })
 
+local function find_neo_tree_win()
+  for _, win in ipairs(vim.api.nvim_list_wins()) do
+    local buf = vim.api.nvim_win_get_buf(win)
+    if vim.bo[buf].filetype == "neo-tree" then
+      return win
+    end
+  end
+end
+
+local function center_neo_tree()
+  vim.schedule(function()
+    local win = find_neo_tree_win()
+    if not win then return end
+    vim.api.nvim_win_call(win, function() vim.cmd("normal! zz") end)
+  end)
+end
+
 -- バッファ切り替え時に follow_current_file が選択を更新した後、neo-tree 内で中央揃えする
 vim.api.nvim_create_autocmd("BufEnter", {
   callback = function()
     if vim.bo.filetype == "neo-tree" then return end
-    vim.schedule(function()
-      for _, win in ipairs(vim.api.nvim_list_wins()) do
-        local buf = vim.api.nvim_win_get_buf(win)
-        if vim.bo[buf].filetype == "neo-tree" then
-          vim.api.nvim_win_call(win, function()
-            vim.cmd("normal! zz")
-          end)
-          break
-        end
-      end
-    end)
+    center_neo_tree()
   end,
 })
 
