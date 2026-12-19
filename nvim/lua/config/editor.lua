@@ -38,18 +38,14 @@ vim.keymap.set("n", "<leader>br", function()
   end)
 end, { desc = "[Buffer-Rename]Rename buffer label" })
 
--- バッファ間の移動（[No Name] バッファはスキップする）
+local buffers = require("config.buffers")
+
+-- バッファ間の移動（タブラインと同じ対象バッファを巡回する）
 local function find_target_buffer(current_buf, direction)
-  local bufs = {}
-  for _, b in ipairs(vim.api.nvim_list_bufs()) do
-    if vim.bo[b].buflisted and vim.api.nvim_buf_get_name(b) ~= "" then
-      table.insert(bufs, b)
-    end
-  end
+  local bufs = buffers.list()
   if #bufs == 0 then
     return nil
   end
-  table.sort(bufs)
 
   if direction > 0 then
     for _, b in ipairs(bufs) do

@@ -26,17 +26,7 @@ require("lualine").setup({
   -- tabline は自前実装のため lualine では設定しない
 })
 
--- カスタムタブライン（neo-tree と claudecode ターミナルを除外）
-local function is_excluded(buf)
-  local ok_ft, ft = pcall(function() return vim.bo[buf].filetype end)
-  if ok_ft and ft == "neo-tree" then return true end
-  local ok_bt, bt = pcall(function() return vim.bo[buf].buftype end)
-  if ok_bt and bt == "terminal" then
-    local name = vim.api.nvim_buf_get_name(buf)
-    if name:match("claude") then return true end
-  end
-  return false
-end
+local buffers = require("config.buffers")
 
 -- モードに応じてアクティブバッファのハイライトグループを切り替える
 -- lualine の同名グループを再利用することで下のステータスバーと色が一致する
@@ -44,23 +34,7 @@ local _tabline_hl = "lualine_a_normal"
 
 local function my_tabline()
   local current = vim.api.nvim_get_current_buf()
-  local bufs = {}
-
-  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    if not vim.api.nvim_buf_is_loaded(buf) then goto continue end
-    -- 通常ファイル・acwrite バッファ・ターミナルを対象とする
-    local ok_bt, bt = pcall(function() return vim.bo[buf].buftype end)
-    if not ok_bt then goto continue end
-    if bt ~= "" and bt ~= "acwrite" and bt ~= "terminal" then goto continue end
-    -- 無名バッファはスキップ
-    local name = vim.api.nvim_buf_get_name(buf)
-    if name == "" then goto continue end
-    if is_excluded(buf) then goto continue end
-    table.insert(bufs, buf)
-    ::continue::
-  end
-
-  table.sort(bufs)
+  local bufs = buffers.list()
 
   local result = ""
   for i, buf in ipairs(bufs) do
