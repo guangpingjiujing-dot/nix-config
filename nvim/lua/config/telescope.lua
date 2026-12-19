@@ -23,6 +23,8 @@ local send_to_claude = function(prompt_bufnr)
   end
 end
 
+local telescope_ignore = vim.fn.stdpath("config") .. "/telescope.ignore"
+
 telescope.setup({
   defaults = {
     mappings = {
@@ -46,6 +48,20 @@ telescope.setup({
       -- dim the directory part (0-indexed, exclusive end)
       return display, { { { #tail + 2, #display }, "TelescopeResultsComment" } }
     end,
+  },
+  pickers = {
+    find_files = {
+      find_command = {
+        "fd", "--type", "f", "--hidden", "--strip-cwd-prefix",
+        "--ignore-file", telescope_ignore,
+      },
+    },
+    live_grep = {
+      additional_args = {
+        "--hidden",
+        "--ignore-file", telescope_ignore,
+      },
+    },
   },
   extensions = {
     fzf = {},
