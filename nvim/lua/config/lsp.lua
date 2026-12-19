@@ -1,10 +1,3 @@
--- nvim-cmp が対応している補完機能を全 LSP サーバーに共通で伝える
--- これにより LSP がより詳細な補完候補を返すようになる
-local capabilities = require("cmp_nvim_lsp").default_capabilities()
-vim.lsp.config("*", {
-  capabilities = capabilities,
-})
-
 -- jdtls: ビルド設定ファイルがなければ .git まで遡らず、ファイル直下のディレクトリをルートにする
 vim.lsp.config("jdtls", {
   root_dir = function(bufnr, on_dir)

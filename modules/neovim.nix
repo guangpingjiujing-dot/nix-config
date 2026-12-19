@@ -18,13 +18,6 @@
       nvim-lspconfig     # 各言語サーバー用のデフォルト LSP 設定集
       SchemaStore-nvim   # jsonls 向けの JSON Schema カタログ（tsconfig.json 等の検証用）
 
-      nvim-cmp           # 補完エンジン
-      cmp-nvim-lsp       # LSP を補完ソースとして使う
-      cmp-buffer         # バッファ内の単語を補完ソースとして使う
-      cmp-path           # ファイルパスを補完ソースとして使う
-      luasnip            # スニペットエンジン（nvim-cmp の必須依存）
-      cmp_luasnip        # luasnip を補完ソースとして使う
-
       venv-selector-nvim  # Python 仮想環境をインタラクティブに選択
 
       tokyonight-nvim

@@ -99,6 +99,17 @@ vim.opt.signcolumn = "yes:1"
 -- フローティングウィンドウのデフォルトボーダー（診断・ホバー等）
 vim.opt.winborder = "rounded"
 
+-- Neovim 0.12+ 組み込み補完（o = LSP omnifunc, . = 現在バッファの単語）
+vim.opt.autocomplete = true
+vim.opt.complete = "o,."
+vim.opt.completeopt = { "menu", "menuone", "noselect", "fuzzy", "popup" }
+vim.keymap.set("i", "<Tab>", function()
+  if vim.fn.pumvisible() == 1 then
+    return vim.fn.complete_info({ "selected" }).selected == -1 and "<C-n><C-y>" or "<C-y>"
+  end
+  return "<Tab>"
+end, { expr = true, desc = "Confirm completion or insert Tab" })
+
 -- タブを半角スペース4つに
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
