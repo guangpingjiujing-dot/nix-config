@@ -90,11 +90,5 @@ local delta_previewer = previewers.new_termopen_previewer({
 vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "[Find-Files]Find files" })
 -- ファイル内容をgrep
 vim.keymap.set("n", "<leader>fs", builtin.live_grep, { desc = "[Find-Search]Live grep" })
--- 開いているバッファ一覧
-vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "[Find-Buffers]Find buffers" })
--- git statusに差分があるファイルのみ検索（deltaでシンタックスハイライト）
-vim.keymap.set("n", "<leader>fd", function()
-  builtin.git_status({ previewer = delta_previewer })
-end, { desc = "[Find-Diff]Find dirty (git changed) files" })
 -- キーマップ一覧を検索
 vim.keymap.set("n", "<leader>fk", builtin.keymaps, { desc = "[Find-Keymaps]Find keymaps" })
