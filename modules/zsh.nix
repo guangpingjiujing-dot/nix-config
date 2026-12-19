@@ -3,14 +3,9 @@
 {
   programs.zsh = {
     enable = true;
-
-    # キーマップを emacs モードに固定する
-    # デフォルトでは $EDITOR に "vi" が含まれると vi モードになるため、
-    # programs.neovim.defaultEditor = true（EDITOR=nvim）を設定すると
-    # zsh が自動で vi モードに切り替わり Ctrl+F などが使えなくなる
     defaultKeymap = "emacs";
 
-    # ディレクトリ名だけで cd できるようにする（例: ~/project → cd ~/project が不要）
+    # ディレクトリ名だけで cd
     autocd = true;
 
     # コマンド入力中にシンタックスハイライトを表示する
@@ -24,7 +19,7 @@
       highlight = "fg=246";
     };
 
-    # エイリアス（コマンドの短縮形）
+    # alias
     shellAliases = {
       # macOSのlsはBSD版のため -G でカラー表示になる
       ls = "ls -laG";   # デフォルトで詳細表示＋隠しファイル表示
@@ -49,8 +44,6 @@
   };
 
   # Starship: Rust製の高速プロンプト
-  # git状態・ディレクトリ・言語バージョンなどをカラフルに表示してくれる
-  # 多くの開発者が使用しているデファクトスタンダードなプロンプト
   programs.starship = {
     enable = true;
     settings = {
@@ -77,7 +70,6 @@
       };
 
       # git の変更状態をシンボル＋ファイル数で表示する
-      # !3+2 のように各状態が何ファイルあるか分かるようにする
       git_status = {
         modified  = ''!''${count}'';
         staged    = ''+''${count}'';
