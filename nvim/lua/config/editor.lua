@@ -1,4 +1,3 @@
--- 絶対行番号と相対行番号を両方表示する
 vim.opt.number = true
 vim.opt.relativenumber = true
 local statuscolumn_format = "%=%#LineNr#%{printf('%3d', v:lnum)} %#RelLineNr#%{printf('%2d', v:relnum)}%s"
@@ -7,17 +6,15 @@ vim.opt.statuscolumn = statuscolumn_format
 -- サインカラムを常に表示（gitsigns 等のサインが消えないようにする）
 vim.opt.signcolumn = "yes:1"
 
--- フローティングウィンドウのデフォルトボーダー（診断・ホバー等）
 vim.opt.winborder = "rounded"
 
--- タブを半角スペース4つに
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
 
--- insert modeでもcursorの見た目を変えない
 vim.opt.guicursor = "n-v-c-i:block"
+vim.opt.cursorline = true
 
 -- 外部でファイルが変更されたとき自動的にリロードする
 vim.opt.autoread = true
