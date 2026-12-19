@@ -105,13 +105,6 @@ vim.keymap.set("n", "<leader>yP", function() vim.fn.setreg("+", vim.fn.expand("%
 vim.opt.autocomplete = true
 vim.opt.complete = "o,."
 vim.opt.completeopt = { "menu", "menuone", "noselect", "fuzzy", "popup" }
-vim.keymap.set("i", "<Tab>", function()
-  if vim.fn.pumvisible() == 1 then
-    return vim.fn.complete_info({ "selected" }).selected == -1 and "<C-n><C-y>" or "<C-y>"
-  end
-  return "<Tab>"
-end, { expr = true, desc = "Confirm completion or insert Tab" })
-
 
 -- Ctrl+C / Ctrl+[ で Insert モードを抜けたとき InsertLeave が発火しないため明示的に Esc にマップする
 vim.keymap.set("i", "<C-c>", "<Esc>", { desc = "Exit insert mode" })
