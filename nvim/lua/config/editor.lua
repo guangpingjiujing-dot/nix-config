@@ -1,5 +1,35 @@
+-- 絶対行番号と相対行番号を両方表示する
+vim.opt.number = true
+vim.opt.relativenumber = true
+local statuscolumn_format = "%=%#LineNr#%{printf('%3d', v:lnum)} %#RelLineNr#%{printf('%2d', v:relnum)}%s"
+vim.opt.statuscolumn = statuscolumn_format
+
+-- サインカラムを常に表示（gitsigns 等のサインが消えないようにする）
+vim.opt.signcolumn = "yes:1"
+
+-- フローティングウィンドウのデフォルトボーダー（診断・ホバー等）
+vim.opt.winborder = "rounded"
+
+-- タブを半角スペース4つに
+vim.opt.tabstop = 4
+vim.opt.softtabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.expandtab = true
+
 -- insert modeでもcursorの見た目を変えない
 vim.opt.guicursor = "n-v-c-i:block"
+
+-- 外部でファイルが変更されたとき自動的にリロードする
+vim.opt.autoread = true
+
+-- 長い行を折り返さない
+vim.opt.wrap = false
+vim.keymap.set("n", "<leader>uw", function()
+  vim.opt.wrap = not vim.opt.wrap:get()
+end, { desc = "[UI-Wrap]Toggle wrap" })
+
+-- ヤンクをシステムクリップボードと共有する
+vim.opt.clipboard = "unnamedplus"
 
 -- ターミナルモードでも <C-hjkl> でウィンドウ移動できるようにする（Claude Code 動作中でもペイン移動可能）
 local function smart_move(dir)
@@ -26,17 +56,6 @@ vim.keymap.set("t", "<C-k>", function() term_smart_move("k") end, { desc = "Move
 vim.keymap.set("t", "<C-l>", function() term_smart_move("l") end, { desc = "Move to right window" })
 vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 vim.keymap.set("t", "<C-[>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
-
--- タブラインのバッファ名を変更する（空文字で入力するとリセット）
-vim.keymap.set("n", "<leader>br", function()
-  local buf = vim.api.nvim_get_current_buf()
-  local current = vim.b[buf].tabline_label or ""
-  vim.ui.input({ prompt = "Buffer label: ", default = current }, function(input)
-    if input == nil then return end
-    vim.b[buf].tabline_label = input
-    vim.cmd("redrawtabline")
-  end)
-end, { desc = "[Buffer-Rename]Rename buffer label" })
 
 local buffers = require("config.buffers")
 
@@ -81,19 +100,6 @@ vim.keymap.set("n", "<leader>yn", function() vim.fn.setreg("+", vim.fn.expand("%
 vim.keymap.set("n", "<leader>yp", function() vim.fn.setreg("+", vim.fn.expand("%:.")) end, { desc = "[Yank-Path]Yank relative path" })
 vim.keymap.set("n", "<leader>yP", function() vim.fn.setreg("+", vim.fn.expand("%:p")) end, { desc = "[Yank-Path]Yank absolute path" })
 
-local statuscolumn_format = "%=%#LineNr#%{printf('%3d', v:lnum)} %#RelLineNr#%{printf('%2d', v:relnum)}%s"
-
--- 絶対行番号と相対行番号を両方表示する
-vim.opt.number = true
-vim.opt.relativenumber = true
-vim.api.nvim_set_hl(0, "RelLineNr", { fg = "#7aa2f7" })
-vim.opt.statuscolumn = statuscolumn_format
-
--- サインカラムを常に表示（gitsigns 等のサインが消えないようにする）
-vim.opt.signcolumn = "yes:1"
-
--- フローティングウィンドウのデフォルトボーダー（診断・ホバー等）
-vim.opt.winborder = "rounded"
 
 -- Neovim 0.12+ 組み込み補完（o = LSP omnifunc, . = 現在バッファの単語）
 vim.opt.autocomplete = true
@@ -106,21 +112,6 @@ vim.keymap.set("i", "<Tab>", function()
   return "<Tab>"
 end, { expr = true, desc = "Confirm completion or insert Tab" })
 
--- タブを半角スペース4つに
-vim.opt.tabstop = 4
-vim.opt.softtabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.expandtab = true
-
--- 長い行を折り返さない
-vim.opt.wrap = false
-vim.keymap.set("n", "<leader>uw", function()
-  vim.opt.wrap = not vim.opt.wrap:get()
-end, { desc = "[UI-Wrap]Toggle wrap" })
-
--- ヤンクをシステムクリップボードと共有する
--- これにより y でコピーしたものを Cmd+V で他のアプリに貼り付けられる
-vim.opt.clipboard = "unnamedplus"
 
 -- Ctrl+C / Ctrl+[ で Insert モードを抜けたとき InsertLeave が発火しないため明示的に Esc にマップする
 vim.keymap.set("i", "<C-c>", "<Esc>", { desc = "Exit insert mode" })
@@ -159,9 +150,6 @@ if snacks_ok then
     },
   })
 end
-
--- 外部でファイルが変更されたとき自動的にリロードする
-vim.opt.autoread = true
 
 -- autoread はデフォルトではフォーカス取得時にしか発火しないため、
 -- カーソルが止まったタイミングでも変更を検知するよう補完する

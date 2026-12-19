@@ -36,6 +36,7 @@ vim.lsp.enable("pyright")
 vim.lsp.enable("ts_ls")
 vim.lsp.enable("jdtls")
 vim.lsp.enable("jsonls")
+vim.lsp.enable("lua_ls")
 
 -- 診断メッセージのキーマップ（LSP 接続前から有効なためグローバルに設定）
 vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, { desc = "[Code-Diagnostics]Open line diagnostics" })  -- カーソル行のエラー詳細（LazyVim 標準）
